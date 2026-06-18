@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "helios:clickstream_event:v2",
+  "title": "ClickstreamEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "session_id", "event_at", "ingested_at", "event_type", "page"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "session_id": {"type": "string"},
+    "customer_id": {"type": ["string", "null"]},
+    "anonymous_id": {"type": "string"},
+    "event_at": {"type": ["string", "null"], "format": "date-time"},
+    "ingested_at": {"type": "string", "format": "date-time"},
+    "event_type": {
+      "type": ["string", "null"],
+      "enum": ["page_view", "search", "product_view", "add_to_cart", "remove_from_cart", "begin_checkout", "purchase", null]
+    },
+    "page": {"type": "string"},
+    "product_id": {"type": ["string", "null"]},
+    "search_term": {"type": ["string", "null"]},
+    "value": {"type": ["number", "null"]},
+    "experiment_id": {"type": ["string", "null"]},
+    "variant": {"type": ["string", "null"]},
+    "device_hint": {"type": ["string", "null"]}
+  }
+}

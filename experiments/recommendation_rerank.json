@@ -1,0 +1,23 @@
+{
+  "experiment_id": "recommendation_rerank",
+  "salt": "recommendation_rerank",
+  "variants": [
+    {"name": "control", "weight_bps": 5000},
+    {"name": "treatment", "weight_bps": 5000}
+  ],
+  "control_variant": "control",
+  "treatment_variant": "treatment",
+  "primary_metric": {
+    "name": "session_conversion",
+    "kind": "proportion",
+    "value_column": "converted",
+    "covariate_column": "pre_spend"
+  },
+  "alpha": 0.05,
+  "power": 0.8,
+  "minimum_detectable_effect": 0.03,
+  "min_sample_per_arm": 1000,
+  "guardrails": [
+    {"metric": "revenue_per_unit", "value_column": "revenue", "max_relative_regression": 0.02}
+  ]
+}
